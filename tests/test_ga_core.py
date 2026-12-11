@@ -1,8 +1,11 @@
 import numpy as np
 
-from GA_Core import random_population, repair, run_ga
-from operators import (bit_flip_mutation, single_point_crossover,
-                       tournament_selection)
+from source.algorithms.ga_core import random_population, repair, run_ga
+from source.algorithms.operators import (
+    bit_flip_mutation,
+    single_point_crossover,
+    tournament_selection,
+)
 
 N = 30
 

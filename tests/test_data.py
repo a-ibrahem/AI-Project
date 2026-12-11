@@ -1,6 +1,6 @@
 import numpy as np
 import pytest
-from data import load_data, baseline_table
+from source.preprocessing.data import baseline_table, load_data
 
 # for reusing
 @pytest.fixture(scope="module", params=["csv"])

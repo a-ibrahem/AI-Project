@@ -1,30 +1,11 @@
-from pathlib import Path
-import sys
-
-_SRC_DIR = Path(__file__).resolve().parents[2]
-for _sub in (
-    _SRC_DIR,
-    _SRC_DIR / "Dataset & Cleaning",
-    _SRC_DIR / "Algorithms",
-    _SRC_DIR / "Algorithms" / "Fitness Function & Alpha Tuning",
-):
-    if _sub.exists() and str(_sub) not in sys.path:
-        sys.path.insert(0, str(_sub))
-
-_ALG_DIR = _SRC_DIR / "Algorithms"
-if _ALG_DIR.exists():
-    for _p in _ALG_DIR.rglob("*.py"):
-        if _p.name in {"ga_core.py", "operators.py"} and str(_p.parent) not in sys.path:
-            sys.path.insert(0, str(_p.parent))
-
 import numpy as np
 from sklearn.metrics import accuracy_score
 from sklearn.tree import DecisionTreeClassifier
 
-from data import load_data
-from fitness import make_fitness
-from GA_Core import run_ga
-from operators import CROSSOVER, MUTATION, SELECTION
+from source.algorithms.fitness_tuning.fitness import make_fitness
+from source.algorithms.ga_core import run_ga
+from source.algorithms.operators import CROSSOVER, MUTATION, SELECTION
+from source.preprocessing.data import load_data
 
 
 def _resolve_operator(registry, preferred_names=()):
@@ -51,16 +32,19 @@ def test_heart_failure_pipeline_integration():
     cx_fn = _resolve_operator(CROSSOVER, ("uniform", "two_point", "single_point"))
     mut_fn = _resolve_operator(MUTATION, ("bit_flip",))
 
-    best_chrom, best_fitness, history = run_ga(
+    result = run_ga(
         fitness_fn=fit_fn,
         n_features=n_features,
         selection=sel_fn,
         crossover=cx_fn,
         mutation=mut_fn,
         pop_size=12,
-        n_gens=6,
+        generations=6,
         seed=42,
     )
+    best_chrom = result["best"]
+    best_fitness = result["best_fitness"]
+    history = result["history"]
 
     mask = np.asarray(best_chrom, dtype=bool)
     assert mask.shape == (n_features,)

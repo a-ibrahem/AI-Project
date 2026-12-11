@@ -1,10 +1,16 @@
-import os
 import pandas as pd
 import matplotlib.pyplot as plt
-from data import CSV_PATH, TARGET
+from source.preprocessing.data import CSV_PATH, RESULTS_DIR, TARGET
+
+def _save_figure(fig, filename, show):
+    RESULTS_DIR.mkdir(parents=True, exist_ok=True) 
+    fig.savefig(RESULTS_DIR / filename, dpi=150)
+    if show:
+        plt.show()
+    plt.close(fig)
 
 
-def main_eda(path=CSV_PATH, target=TARGET):
+def main_eda(path=CSV_PATH, target=TARGET, show=False):
     df = pd.read_csv(path)
 
     print(f"Examples: {len(df)}")
@@ -27,7 +33,6 @@ def main_eda(path=CSV_PATH, target=TARGET):
 
     ax = counts.plot(kind="bar", color=["tab:blue", "tab:red"], rot=0)
     # rot=0 to make 0 and 1 class (correct position)
-
     ax.set_xlabel(target)
     ax.set_ylabel("Number of samples")
     ax.set_title("Class distribution")
@@ -36,17 +41,15 @@ def main_eda(path=CSV_PATH, target=TARGET):
         ax.text(i, v, str(v), ha="center", va="bottom")
 
     plt.tight_layout() # prvent overlapping
-    plt.show()
-
-
+    _save_figure(ax.figure, "class_distribution.png", show)
 
     basic_info(df)
     numeric_summary(df, target)
     categorical_summary(df, target)
-    plot_numeric_distributions(df, target)
-    plot_boxplots(df, target)
-    plot_categorical_vs_target(df, target)
-    plot_correlation(df, target)
+    plot_numeric_distributions(df, target, show=show)
+    plot_boxplots(df, target, show=show)
+    plot_categorical_vs_target(df, target, show=show)
+    plot_correlation(df, target, show=show)
 
 def basic_info(df):
     print("\nFirst 5 rows:")
@@ -75,15 +78,16 @@ def categorical_summary(df, target):
     for col in cat_cols:
         print(df.groupby(col)[target].mean().round(3).to_string())
 
-def plot_numeric_distributions(df, target):
+def plot_numeric_distributions(df, target, show=False):
     num_cols = df.select_dtypes(include="number").columns.drop(target)
 
     df[num_cols].hist(bins=20, figsize=(12, 8), color="tab:blue", edgecolor="black")
     plt.suptitle("Numeric feature distributions")
     plt.tight_layout()
-    plt.show()
+    _save_figure(plt.gcf(), "numeric_distributions.png", show)
 
-def plot_boxplots(df, target):
+
+def plot_boxplots(df, target, show=False):
     # boxplot of each numeric feature split by class (also shows outliers)
     num_cols = df.select_dtypes(include="number").columns.drop(target)
 
@@ -104,9 +108,10 @@ def plot_boxplots(df, target):
 
     plt.suptitle("Numeric features by class")
     plt.tight_layout()
-    plt.show()
+    _save_figure(fig, "numeric_boxplots.png", show)
 
-def plot_categorical_vs_target(df, target):
+
+def plot_categorical_vs_target(df, target, show=False):
     cat_cols = df.select_dtypes(exclude="number").columns
 
     n = len(cat_cols)
@@ -126,9 +131,10 @@ def plot_categorical_vs_target(df, target):
         axes[j].axis("off")
 
     plt.tight_layout()
-    plt.show()
+    _save_figure(fig, "categorical_vs_target.png", show)
 
-def plot_correlation(df, target):
+
+def plot_correlation(df, target, show=False):
     # one-hot the categorical columns so they show up in the correlation too
     encoded = pd.get_dummies(df, dtype=int)
     corr = encoded.corr()
@@ -144,7 +150,7 @@ def plot_correlation(df, target):
     plt.yticks(range(len(corr.columns)), corr.columns)
     plt.title("Correlation heatmap")
     plt.tight_layout()
-    plt.show()
+    _save_figure(plt.gcf(), "correlation_heatmap.png", show)
 
 
 if __name__ == "__main__":

@@ -1,6 +1,6 @@
-# Python compiled files
-*.pyc
 __pycache__/
+*.py[cod]
 
-# Dataset directory
-dataset/
+# Python environments and test caches
+.venv/
+.pytest_cache/

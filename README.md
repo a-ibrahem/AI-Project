@@ -1,41 +1,61 @@
-# Feature Selection on the Heart Failure Prediction Dataset
+# Genetic Algorithm Feature Selection for Decision Trees
 
-A comparative machine learning pipeline applying filter, wrapper, and embedded feature selection techniques to the **Heart Failure Prediction Dataset** to identify key clinical predictors and evaluate model performance.
-
----
+This project uses a Genetic Algorithm (GA) to select a subset of features from the Heart Failure Prediction dataset and trains a Decision Tree classifier on the selected features.
 
 ## Overview
 
-High-dimensional or noisy clinical datasets can degrade model generalization and interpretability. This project investigates how reducing the feature space impacts predictive accuracy, training efficiency, and clinical explainability across multiple classification algorithms.
+Each chromosome represents a binary feature mask. The fitness function balances Decision Tree cross-validation accuracy against feature reduction. The GA supports comparisons of selection, crossover, and mutation operators. The project also provides SelectKBest and Recursive Feature Elimination (RFE) baselines.
 
 ### Key Objectives
-* Explore and preprocess clinical attributes from the Heart Failure Prediction Dataset.
-* Benchmark multiple feature selection paradigms (Filter, Wrapper, and Embedded).
-* Evaluate baseline models (all features) against reduced feature subsets using cross-validation.
-* Identify the most influential clinical predictors of heart disease / mortality.
 
----
+- Select useful clinical predictors for `HeartDisease` with a Genetic Algorithm.
+- Compare selection, crossover, and mutation operators.
+- Compare GA-selected features with SelectKBest and RFE baselines.
+- Report cross-validation accuracy, test accuracy, and feature reduction.
 
 ## Dataset
 
-* **Source:** [Heart Failure Prediction Dataset (Kaggle / UCI)](https://www.kaggle.com/datasets/fedesoriano/heart-failure-prediction)
-* **Instances:** 918 patient records *(update if using the 299-row clinical records variant)*
-* **Features:** 11 clinical predictors + 1 binary target (`HeartDisease`)
+The project uses the Heart Failure Prediction dataset (`heart.csv`), with `HeartDisease` as the target column. One-hot encoding is applied to categorical predictors before splitting the data into stratified training and test sets.
 
-| Feature | Description | Type |
-| :--- | :--- | :--- |
-| `Age` | Age of the patient (years) | Numerical |
-| `Sex` | Sex of the patient (`M` / `F`) | Categorical |
-| `ChestPainType` | Chest pain type (`TA`, `ATA`, `NAP`, `ASY`) | Categorical |
-| `RestingBP` | Resting blood pressure (mm Hg) | Numerical |
-| `Cholesterol` | Serum cholesterol (mm/dl) | Numerical |
-| `FastingBS` | Fasting blood sugar (`1`: > 120 mg/dl, `0`: otherwise) | Binary |
-| `RestingECG` | Resting electrocardiogram results | Categorical |
-| `MaxHR` | Maximum heart rate achieved | Numerical |
-| `ExerciseAngina` | Exercise-induced angina (`Y` / `N`) | Categorical |
-| `Oldpeak` | ST depression induced by exercise relative to rest | Numerical |
-| `ST_Slope` | Slope of the peak exercise ST segment | Categorical |
+## Project structure
 
----# AI-Project
-"# AI-Project" 
-"# AI-Project" 
+```text
+data/heart.csv
+source/
+  preprocessing/       Data loading and EDA
+  algorithms/          GA, operators, and baselines
+    fitness_tuning/    Fitness function and alpha tuning
+  evaluation/
+  visualization/
+tests/                 Pytest suite
+scripts/main.py        Main baseline and GA entry point
+results/               Generated CSV and plot outputs
+```
+
+## Installation
+
+Create and activate a virtual environment, then install the project dependencies:
+
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+```
+
+## Run
+
+From the project root:
+
+```powershell
+python -m scripts.main
+pytest
+```
+
+To run the tests from the test directory:
+
+```powershell
+cd tests
+pytest
+```
+
+Alpha tuning writes `alpha_results.csv` and `alpha_tuning.png` into `results/`. EDA plots are saved to the same directory; plotting functions accept `show=True` to display figures interactively.

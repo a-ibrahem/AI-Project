@@ -1,20 +1,12 @@
-from pathlib import Path
-import sys
 import unittest
 
 import numpy as np
 from sklearn.datasets import make_classification
 
-_ALG_DIR = Path(__file__).resolve().parent
-_FITNESS_DIR = _ALG_DIR / "Fitness Function & Alpha Tuning"
-for _p in (_ALG_DIR, _FITNESS_DIR):
-    if _p.exists() and str(_p) not in sys.path:
-        sys.path.insert(0, str(_p))
-
-from baselines import rfe, select_k_best
-from fitness import make_fitness
-from GA_Core import run_ga
-from operators import CROSSOVER, MUTATION, SELECTION, flip_k_mutation
+from source.algorithms.baselines import rfe, select_k_best
+from source.algorithms.fitness_tuning.fitness import make_fitness
+from source.algorithms.ga_core import run_ga
+from source.algorithms.operators import CROSSOVER, MUTATION, SELECTION, flip_k_mutation
 
 
 class TestOperators(unittest.TestCase):

@@ -19,7 +19,11 @@ def random_population(pop_size, n_features, rng):
 def run_ga(fitness_fn, n_features, selection, crossover, mutation,
            pop_size=30, generations=40, crossover_rate=0.8,
            mutation_rate=0.02, elitism=2, seed=0, patience=None):
+    """Run the genetic algorithm and return ``best``, ``best_fitness``, and ``history``.
 
+    The arguments provide a fitness function, feature count, operators, and GA
+    configuration values.
+    """
     rng = np.random.default_rng(seed)
     pop = random_population(pop_size, n_features, rng)
     history = []

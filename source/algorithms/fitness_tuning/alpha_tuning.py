@@ -1,6 +1,5 @@
 
 from pathlib import Path
-import sys
 import time
 import matplotlib.pyplot as plt
 import numpy as np
@@ -8,29 +7,10 @@ import pandas as pd
 from sklearn.metrics import accuracy_score
 from sklearn.tree import DecisionTreeClassifier
 
-_SRC_DIR = Path(__file__).resolve().parents[2]
-
-for _sub in (
-    _SRC_DIR,
-    _SRC_DIR / "Dataset & Cleaning",
-    _SRC_DIR / "Algorithms",
-    _SRC_DIR / "Algorithms" / "Fitness Function & Alpha Tuning",
-):
-    if _sub.exists() and str(_sub) not in sys.path:
-        sys.path.insert(0, str(_sub))
-
-_ALG_DIR = _SRC_DIR / "Algorithms"
-
-if _ALG_DIR.exists():
-    for _p in _ALG_DIR.rglob("*.py"):
-        if _p.name in {"GA_Core.py", "operators.py"}:
-            if str(_p.parent) not in sys.path:
-                sys.path.insert(0, str(_p.parent))
-
-from data import load_data
-from fitness import make_fitness
-from GA_Core import run_ga
-from operators import CROSSOVER, MUTATION, SELECTION
+from source.algorithms.fitness_tuning.fitness import make_fitness
+from source.algorithms.ga_core import run_ga
+from source.algorithms.operators import CROSSOVER, MUTATION, SELECTION
+from source.preprocessing.data import PROJECT_ROOT, RESULTS_DIR, load_data
 
 
 def _resolve_operator(registry, preferred_names=()):
@@ -47,8 +27,8 @@ def run_alpha_tuning(
     max_depth=None,
     pop_size=30,
     generations=25,
-    output_csv="alpha_results.csv",
-    output_plot="alpha_tuning.png",
+    output_csv=RESULTS_DIR / "alpha_results.csv",
+    output_plot=RESULTS_DIR / "alpha_tuning.png",
 ):
     X_train, X_test, y_train, y_test, _ = load_data()
     X_train_arr = np.asarray(X_train)
@@ -128,6 +108,14 @@ def run_alpha_tuning(
             )
 
     df = pd.DataFrame(rows)
+    output_csv = Path(output_csv)
+    output_plot = Path(output_plot)
+    if not output_csv.is_absolute():
+        output_csv = PROJECT_ROOT / output_csv
+    if not output_plot.is_absolute():
+        output_plot = PROJECT_ROOT / output_plot
+    output_csv.parent.mkdir(parents=True, exist_ok=True)
+    output_plot.parent.mkdir(parents=True, exist_ok=True)
     df.to_csv(output_csv, index=False)
     print(df.to_string(index=False))
 

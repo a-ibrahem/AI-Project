@@ -2,8 +2,8 @@ import numpy as np
 import pytest
 from sklearn.datasets import make_classification
 
-import fitness as fitness_module
-from fitness import make_fitness
+from source.algorithms.fitness_tuning import fitness as fitness_module
+from source.algorithms.fitness_tuning.fitness import make_fitness
 
 
 @pytest.fixture
