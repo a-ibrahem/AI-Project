@@ -1,0 +1,340 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>دليل مشاريع AI310</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@500;600;700&family=IBM+Plex+Mono:wght@500&display=swap">
+<style>
+/* Layout: عمود واحد RTL، قايمة مرتبة من الأسهل للأصعب، كل صف بيفتح يعرض التفاصيل */
+:root{
+  --bg:#F2F5F6; --surface:#FFFFFF; --surface2:#E9EFF1; --fg:#13222A; --muted:#566972; --line:#D3DCE0;
+  --accent:#0B6B73; --accent-ink:#FFFFFF; --accent-soft:#D9EDEE;
+  --l1:#1F7A4D; --l1s:#DDF0E5; --l2:#8A6508; --l2s:#F7EBC9; --l3:#B0521A; --l3s:#F9E3D3; --l4:#A8302B; --l4s:#F8DAD8;
+  --f-body:'IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-head:'Readex Pro','IBM Plex Sans Arabic','Segoe UI',Tahoma,sans-serif;
+  --f-mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0D171B; --surface:#14232A; --surface2:#1B2E36; --fg:#E5EEF0; --muted:#97A9AF; --line:#27393F;
+    --accent:#5CC4CC; --accent-ink:#06282B; --accent-soft:#17383D;
+    --l1:#6CCB97; --l1s:#173A29; --l2:#E2B94F; --l2s:#3A2F10; --l3:#F0955A; --l3s:#3F2616; --l4:#F28A83; --l4s:#40201E;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0D171B; --surface:#14232A; --surface2:#1B2E36; --fg:#E5EEF0; --muted:#97A9AF; --line:#27393F;
+  --accent:#5CC4CC; --accent-ink:#06282B; --accent-soft:#17383D;
+  --l1:#6CCB97; --l1s:#173A29; --l2:#E2B94F; --l2s:#3A2F10; --l3:#F0955A; --l3s:#3F2616; --l4:#F28A83; --l4s:#40201E;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{direction:rtl}
+body{background:var(--bg);color:var(--fg);font-family:var(--f-body);font-size:16px;line-height:1.75;direction:rtl;text-align:right;
+  padding-inline:max(16px,env(safe-area-inset-left,0px)) max(16px,env(safe-area-inset-right,0px));padding-block:28px 56px}
+bdi{unicode-bidi:isolate}
+.wrap{max-width:900px;margin-inline:auto;display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--f-head);margin:0;text-wrap:balance;line-height:1.4}
+h1{font-size:clamp(1.7rem,4.6vw,2.4rem);font-weight:700}
+.lead{margin:0;color:var(--muted);max-width:62ch}
+.head{display:flex;flex-direction:column;gap:10px;padding-bottom:6px}
+.kicker{font-family:var(--f-mono);font-size:.8rem;color:var(--accent);letter-spacing:.04em;direction:ltr;text-align:right}
+.stats{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-size:.88rem;color:var(--muted)}
+.stat b{color:var(--fg);font-family:var(--f-mono);font-weight:500;margin-inline-end:4px}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.common summary{list-style:none;cursor:pointer;padding:14px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-family:var(--f-head);font-weight:600}
+.common summary::-webkit-details-marker{display:none}
+.common .body{padding:0 18px 16px;display:flex;flex-direction:column;gap:10px;border-top:1px solid var(--line);padding-top:14px}
+.common p{margin:0}
+.chev{width:22px;height:22px;flex:none;color:var(--muted);transition:transform .2s}
+details[open]>summary .chev{transform:rotate(180deg)}
+ul.plain{margin:0;padding-inline-start:1.2em;display:flex;flex-direction:column;gap:4px}
+
+.tools{display:flex;flex-direction:column;gap:12px}
+.search{width:100%;font:inherit;padding:11px 14px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg)}
+.search:focus-visible,.chip:focus-visible,.row>summary:focus-visible,.common summary:focus-visible,.link:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.chips .lab{font-size:.85rem;color:var(--muted);margin-inline-end:2px}
+.chip{font:inherit;font-size:.9rem;border:1px solid var(--line);background:var(--surface);color:var(--fg);border-radius:999px;padding:4px 14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.count{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:.88rem;color:var(--muted)}
+.link{font:inherit;background:none;border:0;color:var(--accent);cursor:pointer;padding:2px 0;text-decoration:underline;text-underline-offset:3px}
+
+.list{display:flex;flex-direction:column;gap:10px;margin:0;padding:0;list-style:none}
+.row{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.row>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 16px;align-items:center;padding:14px 16px}
+.row>summary::-webkit-details-marker{display:none}
+.row[open]>summary{border-bottom:1px solid var(--line);background:var(--surface2)}
+.rank{font-family:var(--f-mono);font-size:1.5rem;line-height:1;color:var(--accent);min-width:2.2ch;text-align:center}
+.name{font-family:var(--f-head);font-weight:600;font-size:1.05rem;line-height:1.45;min-width:0}
+.meta{font-size:.82rem;color:var(--muted);display:block;font-family:var(--f-body);font-weight:400}
+.lecs{display:flex;flex-wrap:wrap;gap:5px;justify-content:flex-start}
+.lec{font-family:var(--f-mono);font-size:.78rem;border:1px solid var(--line);border-radius:6px;padding:1px 8px;color:var(--muted);background:var(--bg);white-space:nowrap}
+.lec.opt{border-style:dashed}
+.pill{font-size:.82rem;font-weight:600;padding:2px 12px;border-radius:999px;white-space:nowrap}
+.lv1{background:var(--l1s);color:var(--l1)} .lv2{background:var(--l2s);color:var(--l2)}
+.lv3{background:var(--l3s);color:var(--l3)} .lv4{background:var(--l4s);color:var(--l4)}
+.det{padding:16px 18px 18px;display:grid;gap:18px;grid-template-columns:1fr}
+.blk h3{font-size:.95rem;font-weight:600;color:var(--accent);margin-bottom:6px}
+.blk p{margin:0}
+.blk ol,.blk ul{margin:0;padding-inline-start:1.3em;display:flex;flex-direction:column;gap:5px}
+.roles{counter-reset:r;list-style:none!important;padding:0!important;display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px!important}
+.roles li{counter-increment:r;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px 12px 8px 12px;display:flex;gap:10px;align-items:flex-start;font-size:.95rem}
+.roles li::before{content:counter(r);font-family:var(--f-mono);color:var(--accent);flex:none;min-width:1.2ch}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.notes{padding:18px 20px;display:flex;flex-direction:column;gap:10px}
+.notes h2{font-size:1.1rem}
+@media (max-width:640px){
+  .row>summary{grid-template-columns:auto minmax(0,1fr)}
+  .row>summary .lecs,.row>summary .pill{grid-column:2;justify-self:start}
+  .roles{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.chev{transition:none}}
+</style>
+
+<div class="wrap" dir="rtl" lang="ar">
+  <header class="head">
+    <div class="kicker">AI310 / CS361 · FALL 2026</div>
+    <h1>دليل أفكار مشاريع الذكاء الاصطناعي</h1>
+    <p class="lead">الـ 27 فكرة مترتبين من الأسهل للأصعب حسب عدد المحاضرات اللي هتذاكروها وحجم المذاكرة من برّه المنهج. اضغط على أي فكرة تشوف شرحها والمطلوب مذاكرته وتوزيع الأدوار.</p>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <details class="panel common">
+    <summary><span>مذاكرة مشتركة لأغلب المشاريع</span>
+      <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></summary>
+    <div class="body">
+      <p><b>الـ Memetic Algorithm (MA)</b> مطلوب في 18 فكرة من الـ 27، وهو مش مشروح في سلايدات المحاضرات، فكل الفريق لازم يذاكره من برّه. هو GA عادي، بس كل فرد جديد بيطلع من الـ crossover والـ mutation بيعدّي على local search (زي hill-climbing) يحسّنه قبل ما يدخل الجيل الجاي. الـ hill-climbing نفسه مشروح في محاضرة 5، وفكرة دمج خوارزميتين (hybrid) مذكورة في محاضرة 11.</p>
+      <p><b>أدوات Python المشتركة:</b></p>
+      <ul class="plain">
+        <li>numpy وmatplotlib للحسابات والرسوم.</li>
+        <li>tkinter أو pygame للواجهة.</li>
+        <li>pandas وscikit-learn لفكرة 26 بس.</li>
+        <li>الأوراق البحثية: كل عضو يقرا ورقة في موضوع جزئه (4 لـ 6 أوراق بحسب عدد الفريق).</li>
+      </ul>
+      <p><b>لو الفريق أقل من 6:</b> ادمجوا آخر دورين في اللي قبلهم. مثلاً الواجهة تتضم لدور الرسم، والتقرير يتوزع على الكل. الأدوار تحت متقسمة على 6 أشخاص.</p>
+    </div>
+  </details>
+
+  <section class="tools" aria-label="فلترة المشاريع">
+    <input class="search" id="q" type="search" placeholder="دوّر على فكرة (اسم أو رقم)" aria-label="بحث">
+    <div class="chips" id="fLevel" role="group" aria-label="الصعوبة"><span class="lab">الصعوبة</span></div>
+    <div class="chips" id="fType" role="group" aria-label="النوع"><span class="lab">النوع</span></div>
+    <div class="count"><span id="cnt"></span><span><button class="link" id="openAll" type="button">فتح الكل</button> · <button class="link" id="closeAll" type="button">قفل الكل</button></span></div>
+  </section>
+
+  <ol class="list" id="list"></ol>
+
+  <section class="panel notes">
+    <h2>تنبيهات قبل ما تختاروا</h2>
+    <ul class="plain">
+      <li><b>الترتيب تقدير مني</b> مش من الملف. فكرة تبان سهلة ممكن تتعقّد حسب القواعد اللي هتختاروها.</li>
+      <li><b>سياسة الكورس (محاضرة 0):</b> استخدام أدوات الـ generative AI في كتابة التقرير أو الكود أو التحليل أو الرسومات ممنوع ويتعامل معاه كغش. مسموح بس في debugging أو توضيح documentation، بشرط تذكروه في appendix. فالملف ده تخطيط ومذاكرة، والتنفيذ بتاعكم.</li>
+      <li><b>اسألوا المعيد:</b> محاضرة 0 بتقول إن مشاريع الكلاس لازم تكون على real data problem. اتأكدوا إن الألعاب والألغاز مقبولة قبل ما تثبّتوا الفكرة. فكرة 26 هي الوحيدة اللي بتستخدم dataset حقيقي بشكل واضح.</li>
+      <li><b>ميعاد التسليم:</b> المناقشة في الأسبوع 12 أو 13 (من 6 ديسمبر تقريباً). المعيد هيحدد الميعاد بالظبط.</li>
+    </ul>
+  </section>
+</div>
+
+<script>
+const LV={1:'سهل',2:'متوسط',3:'صعب',4:'صعب جداً'};
+const TY={game:'ألعاب',puzzle:'ألغاز',opt:'تحسين GA/MA',ml:'ML'};
+const D=[
+{n:27,name:'Function Optimization',t:'opt',lec:[7],lo:[11],lvl:1,lab:'سهل',
+ idea:'بتختاروا 5 دوال اختبار على الأقل (benchmark) من الموقع اللي في ملف المشاريع، وبتخلّوا الـ GA والـ MA يدوّروا على أقل قيمة لكل دالة، وبعدين بتقارنوا مين وصل لحل أحسن وأسرع.',
+ ln:'محاضرة 7 (الـ GA: chromosome وselection وcrossover وmutation). اختياري: محاضرة 11 (Differential Evolution) لأنها بتشتغل على أرقام حقيقية.',
+ out:['الـ MA.','تمثيل الأرقام الحقيقية في الـ chromosome (real-coded GA) وعوامل crossover وmutation ليه.','شكل الدوال الشهيرة، وإزاي تتحققوا إن الحل قريب من الحد الأدنى المعروف.'],
+ roles:['الـ GA الأساسي','الـ MA (local search)','تنفيذ الدوال الـ 5 على الأقل','تجارب بإعدادات مختلفة (population وطفرة وcrossover)','رسم منحنيات التقارب والمقارنات','التقرير والأوراق البحثية']},
+{n:25,name:'Knapsack (0-1 و Unbounded)',t:'opt',lec:[7],lo:[],lvl:1,lab:'سهل',
+ idea:'عندك شنطة بحد وزن معين، وأغراض لكل واحد وزن وقيمة. عايز تختار أغراض قيمتها أكبر ما يمكن من غير ما تعدّي الوزن. في 0-1 كل غرض تاخده مرة أو متاخدوش، وفي Unbounded تاخده كام مرة ما تحب. بتحلّوا النسختين بالـ GA والـ MA.',
+ ln:'محاضرة 7.',
+ out:['الـ MA.','إزاي تتعاملوا مع الحلول اللي بتعدّي الوزن (penalty أو repair).','الـ dynamic programming كحل دقيق تقارنوا بيه نتايجكم.','في الـ Unbounded الـ gene عدد صحيح مش 0 أو 1.'],
+ roles:['تمثيل المشكلة ومولّد بيانات للتجارب','GA لنسخة 0-1','GA لنسخة Unbounded','الـ MA للنسختين','حل الـ DP والتحقق من النتايج','التجارب والرسوم والتقرير']},
+{n:16,name:'Graph Colouring',t:'puzzle',lec:[3,7],lo:[],lvl:1,lab:'سهل',
+ idea:'رسمة فيها نقط وخطوط. لازم تلوّن كل نقطة بحيث أي نقطتين بينهم خط ميبقوش نفس اللون، وبأقل عدد ألوان ممكن. بتحلّوها بـ Backtracking وGA وMA، مع واجهة تدخلوا فيها الرسمة وتشوفوها متلوّنة وتغيّروا إعدادات الـ GA.',
+ ln:'محاضرة 3 (Backtracking) ومحاضرة 7 (GA).',
+ out:['الـ MA.','مفهوم الـ chromatic number.','تلوين greedy كـ baseline.','رسم الجراف (مكتبة networkx اختيارية) وواجهة بسيطة.'],
+ roles:['تمثيل الرسمة وإدخال الـ vertices والـ edges','Backtracking','GA (لون لكل نقطة، والـ fitness عدد التعارضات)','MA (local search يصلّح التعارضات)','الواجهة والرسم','التجارب والمقاييس والتقرير']},
+{n:15,name:'Bin Packing',t:'puzzle',lec:[3,7],lo:[],lvl:1,lab:'سهل',
+ idea:'أغراض بأحجام مختلفة وصناديق ليها سعة ثابتة. لازم تحطّوا كل الأغراض في أقل عدد صناديق، ومينفعش تقسّم الغرض على صندوقين. بتحلّوها بتلات طرق وبتعرضوا الحلول بالرسم وتقارنوا بينهم.',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['الـ MA.','طرق بسيطة زي First-Fit وBest-Fit (تنفع baseline وlocal search).','تمثيل الـ chromosome (رقم الصندوق لكل غرض مثلاً).','تقليل شجرة الـ Backtracking بـ pruning.'],
+ roles:['إدخال الأغراض والسعة والواجهة','Backtracking مع pruning','GA','MA','رسم الصناديق ومقارنة الحلول','المقاييس والتقرير']},
+{n:26,name:'Feature Selection بالـ GA مع Decision Trees',t:'ml',lec:[7,8],lo:[12],lvl:1,lab:'سهل لمتوسط',
+ idea:'dataset حقيقي (أمراض مثلاً) فيه features كتير. الـ GA بيجرّب مجموعات مختلفة منها، وكل مجموعة بتتقيّم بـ Decision Tree. الهدف أعلى دقة بأقل عدد features. وبتقارنوا أنواع الـ selection والـ crossover والـ mutation.',
+ ln:'محاضرة 7 ومحاضرة 8 (ID3 والـ entropy والـ information gain). اختياري: محاضرة 12 (Random Forest) كنموذج إضافي للمقارنة.',
+ out:['pandas وscikit-learn.','الـ cross-validation وتقسيم train وtest، ومقاييس زي accuracy وF1.','الـ data leakage (اختيار الـ features على الـ train بس).','تنضيف الداتا. وتذكروا إن scikit-learn بيستخدم CART مش ID3.'],
+ roles:['الـ dataset والتنضيف','الـ GA الأساسي','طرق الـ selection','الـ crossover والـ mutation','الـ baselines والتقييم','الرسوم والتجارب المتكررة والتقرير']},
+{n:12,name:'Sudoku',t:'puzzle',lec:[3,7],lo:[],lvl:2,lab:'متوسط',
+ idea:'بتحلّوا الـ Sudoku بـ Backtracking وGA وMA. مطلوب واجهة تدخلوا فيها لغز أو تختاروا واحد جاهز، وتشوفوا خطوات الحل، وتجرّبوا أحجام شبكة مختلفة (4×4 و6×6 و9×9)، وتعرضوا مقاييس زي عدد الـ iterations.',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['الـ MA.','تمثيل الـ chromosome (كل صف permutation مثلاً).','قواعد صناديق شبكة 6×6 (2×3).','عرض الحل خطوة بخطوة في الواجهة.'],
+ roles:['تمثيل اللغز وقواعده وإدخاله','Backtracking','GA','MA','الواجهة وعرض الخطوات','المقاييس والمقارنة والتقرير']},
+{n:3,name:'Gomoku',t:'game',lec:[5,6],lo:[],lvl:2,lab:'متوسط',
+ idea:'لعبة 5 في صف على لوحة 15×15. الكمبيوتر بيلعب ضدك بـ Minimax وAlpha-Beta وheuristic. مطلوب مستويات صعوبة، وإنك تختار حجم اللوحة، وإن الرد يبقى سريع.',
+ ln:'محاضرة 5 ومحاضرة 6.',
+ out:['أنماط Gomoku (open four وdouble threat).','اختيار الخانات المرشحة القريبة من الأحجار بس عشان السرعة.','Iterative Deepening بحد زمني، وقاعدة الـ overline.','واجهة (pygame أو tkinter).'],
+ roles:['منطق اللعبة (اللوحة وكشف الفوز)','Minimax','Alpha-Beta وترتيب الحركات','الـ Heuristic','الواجهة','مستويات الصعوبة والتجارب والتقرير']},
+{n:17,name:'Job Scheduling',t:'puzzle',lec:[3,7],lo:[],lvl:2,lab:'متوسط',
+ idea:'وظائف لازم تتوزع على آلات بقيود (وقت وترتيب). الهدف تقليل وقت الانتهاء الكلي (makespan). بتحلّوها بـ Backtracking وGA وMA وتقارنوا الأداء على أمثلة مختلفة.',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['مفهوم Job Shop Scheduling (كل job عملياته بترتيب على آلات).','تمثيل الـ chromosome (ترتيب العمليات).','رسم Gantt chart.','الـ MA.'],
+ roles:['تمثيل المشكلة وقراءة الأمثلة','Backtracking','GA','MA','رسم الجدول والواجهة (اختيارية)','مقارنة الأداء والتقرير']},
+{n:13,name:"Knight's Tour",t:'puzzle',lec:[3,7],lo:[],lvl:2,lab:'متوسط',
+ idea:'الحصان يلف على لوحة n×n ويزور كل مربع مرة واحدة بس. المستخدم هو اللي يختار n وبتشوفوا الحركة مرسومة. بتحلّوها بـ Backtracking وGA وMA، ومطلوب تحسين الأداء للوحات الكبيرة.',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['قاعدة Warnsdorff لتسريع الـ Backtracking.','إزاي تمثلوا الـ chromosome (تسلسل حركات) وتتعاملوا مع الحركات الغلط.','تصميم fitness (طول المسار الصح). الـ GA بيصعب عليه الوصول لحل كامل في اللوحات الكبيرة.'],
+ roles:['اللوحة وحركات الحصان','Backtracking مع Warnsdorff','GA','MA','رسم الحركة والواجهة','التجارب على أحجام مختلفة والتقرير']},
+{n:14,name:'KenKen',t:'puzzle',lec:[3,7],lo:[],lvl:2,lab:'متوسط',
+ idea:'شبكة N×N لازم كل صف وعمود فيها أرقام من 1 لـ N من غير تكرار. وكمان كل "قفص" (cage) له عملية حسابية (جمع أو طرح أو ضرب أو قسمة) وهدف لازم يتحقق. بتحلّوها بتلات طرق وبتقيسوا الزمن والدقة.',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['إزاي تفحصوا الـ cages (في KenKen الأصلي الطرح والقسمة بتبقى على خانتين بس).','تمثيل الـ chromosome (كل صف permutation).','الـ MA، وواجهة لإدخال الألغاز.'],
+ roles:['قراءة اللغز والـ cages','Backtracking','GA','MA','الواجهة','المقاييس والتقرير']},
+{n:2,name:'Connect-6',t:'game',lec:[5,6],lo:[],lvl:2,lab:'متوسط',
+ idea:'زي Gomoku بس الفوز بـ 6 في صف على لوحة 19×19، والمستخدم يختار حجم اللوحة. الكمبيوتر بيلعب بـ Minimax وAlpha-Beta وheuristic.',
+ ln:'محاضرة 5 ومحاضرة 6.',
+ out:['اللوحة كبيرة فلازم تقلّلوا الخانات المرشحة.','في Connect6 الأصلية كل لاعب بيحط حجرين في الدور، والملف مذكرش ده، فاسألوا المعيد تمشوا على أنهي قواعد.','أنماط التهديد وترتيب الحركات.'],
+ roles:['منطق اللعبة والـ board','Minimax','Alpha-Beta وترتيب الحركات','الـ Heuristic','الواجهة واختيار حجم اللوحة','التجارب والتقرير']},
+{n:1,name:'Cubic (Tic-Tac-Toe ثلاثي الأبعاد)',t:'game',lec:[5,6],lo:[],lvl:2,lab:'متوسط',
+ idea:'نفس Tic-Tac-Toe بس على مكعب 4×4×4، والفوز بخط من 4 في أي اتجاه بين الأبعاد التلاتة. الكمبيوتر بيلعب بـ Minimax وAlpha-Beta وheuristic، وواجهة بتعرض الطبقات الأربعة بشكل واضح.',
+ ln:'محاضرة 5 ومحاضرة 6.',
+ out:['تمثيل لوحة 3D (مصفوفة 4×4×4 أو bitboard).','تولّدوا كل خطوط الفوز مرة واحدة في الأول (هي 76 خط في 4×4×4).','الـ heuristic بتحسب الخطوط المفتوحة لكل لاعب، ورسم الواجهة بطبقات.'],
+ roles:['تمثيل اللوحة وخطوط الفوز','Minimax','Alpha-Beta وترتيب الحركات','الـ Heuristic','الواجهة (عرض الطبقات)','التجارب والتقرير']},
+{n:9,name:'Nurikabe',t:'puzzle',lec:[3,7],lo:[],lvl:3,lab:'متوسط لصعب',
+ idea:'لغز شبكة فيها أرقام. لازم تقسّموها جزر (خانات بيضا) وميّة (خانات سودا). كل رقم هو جزيرة بالحجم ده بالظبط، وكل الميّة متصلة ببعض، ومفيش مربع 2×2 كله ميّة. الـ Backtracking بيقطع الفرع بدري لو جزيرة كبرت أو الميّة اتقسمت. والـ MA بيصلّح الـ chromosome لو طلع 2×2 ميّة.',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['flood fill أو BFS لفحص اتصال الميّة وحجم كل جزيرة.','تصميم fitness بعقوبات (ميّة معزولة وجزر غلط وبرك 2×2).','الـ MA.'],
+ roles:['تمثيل اللغز وفحص القواعد','Backtracking مع الـ pruning','GA (chromosome ثنائي والـ fitness)','MA (الإصلاح المحلي)','الواجهة','المقاييس والتقرير']},
+{n:11,name:'Akari (Light Up)',t:'puzzle',lec:[3,7],lo:[],lvl:3,lab:'متوسط لصعب',
+ idea:'بتحطّوا لمبات في الخانات البيضا بحيث كل خانة بيضا تتنوّر، ومفيش لمبتين يضيّوا على بعض. والأرقام على المربعات السودا بتحدد كام لمبة لازم تبقى حواليها. الـ MA بيستخدم قواعد منطقية (زي مربع "4" يتحاوط باللمبات على طول).',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['حساب خط الرؤية للمبة (الصف والعمود لحد أول مربع أسود).','قواعد استنتاج منطقية للـ MA.','تصميم fitness (خانات مش منوّرة وتداخل وأرقام مخالفة).'],
+ roles:['تمثيل اللغز وحساب الإضاءة','Backtracking','GA','MA (القواعد المنطقية)','الواجهة','المقاييس والتقرير']},
+{n:22,name:'Sports Tournament Scheduling',t:'opt',lec:[7],lo:[],lvl:3,lab:'متوسط لصعب',
+ idea:'جدول مباريات دوري (round-robin) أو خروج مغلوب، بتقلّلوا فيه تعارض الملاعب وبتضمنوا راحة عادلة بين مباريات كل فريق وتوازن في المواعيد. بتستخدموا GA وMA وتقارنوا بحل بسيط (baseline).',
+ ln:'محاضرة 7.',
+ out:['طريقة بناء جدول round-robin صح (circle method).','تعريف القيود (الملعب والراحة) وتصميم الـ fitness بعقوبات.','تمثيل الـ chromosome (ترتيب المباريات)، والـ MA، وجداول ورسوم للمواعيد.'],
+ roles:['تمثيل الفرق والمباريات والقيود','GA','Crossover وmutation مناسبين للترتيب','MA','الـ baseline والمقارنة','الجداول المرئية والتقرير']},
+{n:20,name:'Smart Grid Load Balancing',t:'opt',lec:[7],lo:[],lvl:3,lab:'متوسط لصعب',
+ idea:'أجهزة البيت (غسالة وتكييف وشاحن عربية) بتتشغل في أوقات مناسبة خلال 24 ساعة، عشان فاتورة الكهربا تقلّ (الأسعار بتتغير حسب الوقت) والحِمل على الشبكة ميبقاش عالي. كل gene في الـ GA هو وقت بداية جهاز، والـ MA بيحرّك الأجهزة شوية لقدام أو لورا. وبترسموا الحِمل قبل وبعد التحسين.',
+ ln:'محاضرة 7.',
+ out:['مفهوم Demand Side Management وتسعير time-of-use.','تعريف مواصفات الأجهزة (القدرة والمدة، وهل تتوقف في النص ولا لأ).','نموذج بسيط للطاقة الشمسية، وفكرة peak shaving، ورسم الـ load profile.'],
+ roles:['نموذج الأجهزة والأسعار','GA','دالة الـ fitness والقيود','MA','المحاكاة والرسوم (قبل وبعد)','التقرير والمقارنة']},
+{n:10,name:'Hashiwokakero (Bridges)',t:'puzzle',lec:[3,7],lo:[],lvl:3,lab:'صعب',
+ idea:'جزر عليها أرقام، وبتوصّلوها بكباري أفقية ورأسية. عدد الكباري على كل جزيرة لازم يساوي رقمها، والكباري متتقاطعش، وبين أي جزيرتين مش أكتر من كوبريين، وكل الجزر شبكة واحدة متصلة. مطلوب واجهة تدخلوا فيها الأبعاد وقيم الجزر وتشوفوا الحل.',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['فحص اتصال الجراف (BFS أو DFS) وفحص تقاطع الكباري.','تمثيل الـ chromosome (0 أو 1 أو 2 كوبري لكل زوج جزر ممكن).','الـ MA اللي بيدمج الأجزاء المنفصلة.'],
+ roles:['تمثيل الشبكة وتحديد الأزواج الممكنة','Backtracking','GA','MA','الواجهة والرسم','فحص الاتصال والتقاطع والمقاييس والتقرير']},
+{n:18,name:'Nurse Rostering',t:'puzzle',lec:[3,7],lo:[],lvl:3,lab:'صعب',
+ idea:'جدول ورديات ممرضات (نهار وليل وطوارئ) لمدة من أسبوعين لأربعة. فيه قيود لازم تتحقق (حد أدنى للممرضات في كل وردية وراحة قانونية)، وقيود تتمنّوا تتحقق (رغبات الممرضات وتوزيع عادل). الـ Backtracking على سيناريو صغير بس (أسبوع لقسم واحد)، والـ GA والـ MA على الجدول كله، والـ MA بيبدّل ورديات بين ممرضتين مؤهلتين.',
+ ln:'محاضرة 3 ومحاضرة 7.',
+ out:['الفرق بين hard constraints وsoft constraints.','تصميم fitness بعقوبات بأوزان مختلفة.','تمثيل الجدول كمصفوفة (ممرضات × أيام وورديات) وأمثلة بيانات جاهزة.'],
+ roles:['تمثيل المشكلة والقيود','Backtracking للسيناريو الصغير','GA','MA (التبديل المحلي)','تصميم الـ fitness وفحص القيود','التجارب والتقرير']},
+{n:23,name:'Faculty Timetable',t:'opt',lec:[7],lo:[],lvl:3,lab:'صعب',
+ idea:'جدول أسبوعي لكلية كاملة (محاضرين ومواد وقاعات) من غير تعارض، بحيث الطالب يقدر ياخد أكبر عدد مواد مناسبة. بتحلّوها بـ GA وMA. وصف الفكرة في الملف مختصر جداً، فانتوا اللي هتحددوا القيود وتاخدوا موافقة المعيد عليها.',
+ ln:'محاضرة 7.',
+ out:['مشكلة university timetabling.','القيود الأساسية (محاضر مش في مكانين، وقاعة مش لمادتين، وتعارض مواد نفس الفرقة).','تمثيل الـ chromosome، وبيانات حقيقية أو مولّدة من كليتكم، والـ MA.'],
+ roles:['تحديد القيود وتمثيل البيانات','GA','دالة الـ fitness','MA','عرض الجدول (للمحاضرين والفرق)','التجارب والتقرير']},
+{n:24,name:'Cloud Resource Allocation',t:'opt',lec:[7],lo:[],lvl:3,lab:'صعب',
+ idea:'نموذج بسيط لسحابة فيها مهام وسيرفرات. بتوزّعوا المهام على السيرفرات بحيث التكلفة أو زمن الاستجابة يبقى أقل. بتستخدموا GA وMA، ومطلوب تجارب ورسوم تثبت إنهم أحسن من حلول بسيطة (baselines).',
+ ln:'محاضرة 7.',
+ out:['مفهوم task scheduling وload balancing في الـ cloud.','حلول بسيطة للمقارنة (Round Robin وFirst-Fit وgreedy).','نموذج التكلفة والـ makespan، وبيانات workloads جاهزة أو مولّدة، والـ MA.'],
+ roles:['نموذج المهام والسيرفرات','GA','MA','الـ baselines','التجارب والرسوم','التقرير والتطبيقات الواقعية']},
+{n:6,name:'Santorini',t:'game',lec:[5,6],lo:[],lvl:3,lab:'صعب',
+ idea:'لوحة 5×5 وكل لاعب عنده عاملين. في دورك بتحرّك عامل لخانة جنبه وبعدين تبني بلوك في خانة جنبه. بتفوز لما عاملك يطلع على مستوى 3. الكمبيوتر بيلعب بـ Minimax وAlpha-Beta وheuristic بتقيس الارتفاع والتهديدات (خصمك على بُعد خطوة من مستوى 3).',
+ ln:'محاضرة 5 ومحاضرة 6.',
+ out:['قواعد اللعبة بالتفصيل (الطلوع مستوى واحد بس، والقبة بتقفل الخانة).','تمثيل الحالة بسرعة عشان البحث يبقى عميق (مصفوفات صغيرة أو bits).','تصميم heuristic للارتفاع والمركز واكتشاف التهديدات.'],
+ roles:['قواعد اللعبة وتمثيل الحالة','Minimax','Alpha-Beta وترتيب الحركات','الـ Heuristic','الواجهة','التجارب والتقرير']},
+{n:4,name:'Pente',t:'game',lec:[5,6],lo:[],lvl:3,lab:'صعب',
+ idea:'زي Gomoku بس على 19×19 وفيها كمان الأسر. بتاخد أحجار الخصم لو حاصرتها، والفوز بـ 5 في صف أو بأسر 10 أحجار. بتبنوا Minimax وAlpha-Beta وheuristic وواجهة.',
+ ln:'محاضرة 5 ومحاضرة 6.',
+ out:['قاعدة الأسر بالتفصيل (في Pente الأصلية بتأسر حجرين متتاليين محاطين بحجرين ليك، وراجعوها مع المعيد).','لازم الـ Minimax يرجّع الحجارة المأسورة لما يعمل undo.','تقليل الخانات المرشحة، وheuristic بتحسب الأنماط وعدد المأسورات.'],
+ roles:['اللوحة والحركات وقواعد الأسر','Minimax مع undo للأسر','Alpha-Beta وترتيب الحركات','الـ Heuristic','الواجهة','التجارب والتقرير']},
+{n:19,name:'EV Fleet Routing and Charging',t:'opt',lec:[7],lo:[],lvl:4,lab:'صعب جداً',
+ idea:'أسطول عربيات توصيل كهربا لازم توصّل لعملاء في مواعيد محددة، والبطارية محدودة فلازم الرحلة تعدّي على محطات شحن (بسرعات مختلفة). الهدف تقليل زمن الرحلة والطاقة وتأخير الشحن. الـ chromosome فيه ترتيب التوصيل وأماكن الشحن، والـ MA بيطبق 2-opt أو 3-opt من غير ما يكسر قيد البطارية. وبتقارنوا بحلول greedy بسيطة.',
+ ln:'محاضرة 7 (فيها مثال TSP والـ crossover والـ mutation على permutations).',
+ out:['Vehicle Routing Problem بأنواعها (نوافذ زمنية وعربيات كهربا).','خوارزميات 2-opt و3-opt.','نموذج استهلاك البطارية والشحن، ودالة هدف متعددة الأهداف.','حل greedy للمقارنة (أقرب جار مثلاً) ومحاكاة شبكة مدينة.'],
+ roles:['نموذج المدينة والعملاء والمحطات','تمثيل الـ chromosome وقيود البطارية','GA','MA (2-opt وغيره)','الـ baselines والمقارنة','الرسوم والتقرير']},
+{n:21,name:'Wireless Sensor Network Deployment',t:'opt',lec:[7],lo:[],lvl:4,lab:'صعب جداً',
+ idea:'أرض فيها عوائق، وعايزين أقل عدد حساسات يغطّوا 100% من المساحة، وكل حساس يقدر يوصّل بياناته لمحطة مركزية من غير ما العوائق تقطع الإشارة. الـ GA بيطوّر إحداثيات الحساسات، والـ MA بيصلّح الحساسات المعزولة والثغرات بتحريك الحساسات القريبة شوية.',
+ ln:'محاضرة 7.',
+ out:['هندسة التغطية (مسافة إقليدية ونطاق الحساس).','فحص إن الإشارة بتعدّي من غير عائق (تقاطع خط مع مستطيل).','اتصال الجراف بالمحطة، وfitness متعدد الأهداف، ورسم الشبكة.'],
+ roles:['نموذج الأرض والعوائق','حساب التغطية والاتصال','GA','MA (إصلاح الشبكة)','الرسم والمحاكاة','التجارب والتقرير']},
+{n:5,name:'Quoridor',t:'game',lec:[5,6],lo:[],lvl:4,lab:'صعب جداً',
+ idea:'لوحة 9×9 وكل لاعب بيدق عايز يوصل للجهة التانية. في دورك يا تحرّك البيدق خطوة يا تحط حاجز يسدّ طريق الخصم، بس ممنوع تقفل الطريق عليه نهائياً. بتبنوا Minimax وAlpha-Beta وheuristic بتحسب أقصر طريق للاتنين بـ BFS أو A*.',
+ ln:'محاضرة 5 (BFS وA* والـ heuristics) ومحاضرة 6.',
+ out:['قواعد القفز فوق بيدق الخصم.','فحص قاعدة "ممنوع تقفل الطريق" بـ BFS بعد كل حاجز.','تقليل الحواجز المرشحة، وعدد الحركات كبير جداً فمحتاجين ترتيب حركات كويس.'],
+ roles:['اللوحة والحواجز وقواعد القفز','فحص الطريق (BFS) والـ heuristic','Minimax','Alpha-Beta وترتيب الحركات','الواجهة','التجارب والتقرير']},
+{n:7,name:'Game of the Amazons',t:'game',lec:[5,6],lo:[],lvl:4,lab:'صعب جداً',
+ idea:'لوحة 10×10 وكل لاعب 4 "أمازونات" بتتحرك زي الوزير في الشطرنج. في الدور بتحرّك واحدة وبعدين تضرب "سهم" يقفل مربع للأبد. اللي يحبس قطع الخصم يكسب. عدد الحركات الممكنة في أول اللعبة بيعدّي 1000. بتبنوا Minimax وAlpha-Beta وheuristic "الأرض" (مين يوصل لخانات أكتر بـ BFS) وترتيب حركات متقدم.',
+ ln:'محاضرة 5 ومحاضرة 6.',
+ out:['تقييم الأرض (territory evaluation) بـ BFS من كل قطعة.','ترتيب حركات متقدم (سهم يقيّد حركة الخصم الأول).','Iterative Deepening بحد زمني، وتقليل الحركات المرشحة، وبنية بيانات سريعة.'],
+ roles:['اللوحة والحركات والأسهم','الـ Heuristic (تقييم الأرض بـ BFS)','Minimax','Alpha-Beta وترتيب الحركات','الواجهة','تحسين الأداء والتجارب والتقرير']},
+{n:8,name:'Tak',t:'game',lec:[5,6],lo:[],lvl:4,lab:'صعب جداً',
+ idea:'لعبة على لوحة 5×5 أو 6×6، والهدف تبني "طريق" متصل بين حافتين متقابلتين. فيها أحجار flat وstanding وcapstone (بتسطّح الـ standing)، وتقدر تحرّك stack كامل وتوزّع أحجاره واحد واحد على الطريق. بتبنوا Minimax وAlpha-Beta وheuristic بتقيس "البعد عن الطريق الكامل" بـ BFS أو A*.',
+ ln:'محاضرة 5 ومحاضرة 6.',
+ out:['قواعد Tak كاملة (الـ stacks والتقسيم والـ capstone).','مولّد حركات لكل تقسيمات الـ stack.','تمثيل سريع (مصفوفات متعددة الأبعاد أو bitboards) يتتبع ارتفاع ولون ونوع كل stack، وheuristic للطرق.'],
+ roles:['قواعد اللعبة وتمثيل الـ stacks','مولّد الحركات (التقسيم والإسقاط)','Minimax مع Alpha-Beta','الـ Heuristic (BFS أو A* للطرق)','الواجهة','التجارب والتقرير']}
+];
+
+/* يلف أي كلام إنجليزي في bdi عشان ترتيب الحروف في RTL ميتلخبطش */
+const esc=s=>s.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const LAT=/(?<![؀-ۿ\w])[A-Za-z0-9][\w'’\-+\/.*×]*(?:\s+[A-Za-z0-9][\w'’\-+\/.*×]*)*/g;
+function fx(s){
+  return esc(s).replace(LAT,m=>{
+    if(!/[A-Za-z]/.test(m)) return m;
+    const tail=(m.match(/[.,;:)]+$/)||[''])[0];
+    const core=tail?m.slice(0,-tail.length):m;
+    return '<bdi dir="ltr">'+core+'</bdi>'+tail;
+  });
+}
+
+const st={lv:0,ty:'',q:''};
+const $=id=>document.getElementById(id);
+function chips(box,items,key){
+  items.forEach(([val,label])=>{
+    const b=document.createElement('button');
+    b.type='button';b.className='chip';b.textContent=label;b.dataset.v=val;
+    b.setAttribute('aria-pressed',String(st[key]===val));
+    b.onclick=()=>{st[key]=val;[...box.querySelectorAll('.chip')].forEach(c=>c.setAttribute('aria-pressed',String(c.dataset.v==String(val))));render();};
+    box.appendChild(b);
+  });
+}
+chips($('fLevel'),[[0,'الكل'],[1,'سهل'],[2,'متوسط'],[3,'صعب'],[4,'صعب جداً']],'lv');
+chips($('fType'),[['','الكل'],['game','ألعاب'],['puzzle','ألغاز'],['opt','تحسين GA/MA'],['ml','ML']],'ty');
+
+function row(d,i,open){
+  const lecs=d.lec.map(n=>`<span class="lec">م${n}</span>`).join('')+d.lo.map(n=>`<span class="lec opt" title="اختيارية">م${n}</span>`).join('');
+  return `<li><details class="row"${open?' open':''}>
+    <summary>
+      <span class="rank">${i}</span>
+      <span class="name"><bdi dir="auto">${esc(d.name).replace(/^([A-Za-z][^(]*?)(\s*\(|$)/,'$1$2')}</bdi><span class="meta">فكرة رقم ${d.n} · ${TY[d.t]}</span></span>
+      <span class="lecs" aria-label="المحاضرات">${lecs}</span>
+      <span class="pill lv${d.lvl}">${d.lab}</span>
+    </summary>
+    <div class="det">
+      <div class="blk"><h3>الفكرة</h3><p>${fx(d.idea)}</p></div>
+      <div class="blk"><h3>من المحاضرات</h3><p>${fx(d.ln)}</p></div>
+      <div class="blk"><h3>مذاكرة من برّه المنهج</h3><ul>${d.out.map(x=>`<li>${fx(x)}</li>`).join('')}</ul></div>
+      <div class="blk"><h3>توزيع الأدوار (6 أشخاص)</h3><ol class="roles">${d.roles.map(x=>`<li><span>${fx(x)}</span></li>`).join('')}</ol></div>
+    </div></details></li>`;
+}
+
+function render(){
+  const q=st.q.trim().toLowerCase();
+  const rows=D.map((d,k)=>({d,rank:k+1})).filter(({d})=>
+    (!st.lv||d.lvl===st.lv)&&(!st.ty||d.t===st.ty)&&
+    (!q||d.name.toLowerCase().includes(q)||String(d.n)===q));
+  $('list').innerHTML=rows.length?rows.map(({d,rank},k)=>row(d,rank,k===0&&!q&&!st.lv&&!st.ty)).join(''):'<li class="empty panel">مفيش فكرة بالشروط دي. جرّب تشيل فلتر.</li>';
+  $('cnt').textContent=`عرض ${rows.length} من ${D.length} فكرة`;
+}
+$('q').addEventListener('input',e=>{st.q=e.target.value;render();});
+$('openAll').onclick=()=>document.querySelectorAll('.row').forEach(r=>r.open=true);
+$('closeAll').onclick=()=>document.querySelectorAll('.row').forEach(r=>r.open=false);
+
+const cnt=l=>D.filter(d=>d.lvl===l).length;
+$('stats').innerHTML=[1,2,3,4].map(l=>`<span class="stat"><b>${cnt(l)}</b>${LV[l]}</span>`).join('');
+render();
+</script>
+
+</body></html>
