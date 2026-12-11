@@ -8,7 +8,7 @@ TEST_SIZE = 0.20
 CSV_PATH = "heart.csv"
 TARGET = "HeartDisease"
 
-def _load_csv(path=CSV_PATH, target=TARGET):
+def load_csv(path=CSV_PATH, target=TARGET):
     df = pd.read_csv(path)
     y = df[target].to_numpy()
     X = pd.get_dummies(df.drop(columns=[target]), dtype=int)
@@ -16,7 +16,7 @@ def _load_csv(path=CSV_PATH, target=TARGET):
 
 def load_data(source="csv", path=CSV_PATH, target=TARGET, test_size=TEST_SIZE, seed=SEED):
     if source == "csv":
-        X, y, names = _load_csv(path, target)
+        X, y, names = load_csv(path, target)
     else:
         raise ValueError("source must be 'csv'")
 

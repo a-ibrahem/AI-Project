@@ -1,8 +1,15 @@
+
 from pathlib import Path
 import sys
 import time
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from sklearn.metrics import accuracy_score
+from sklearn.tree import DecisionTreeClassifier
 
 _SRC_DIR = Path(__file__).resolve().parents[2]
+
 for _sub in (
     _SRC_DIR,
     _SRC_DIR / "Dataset & Cleaning",
@@ -13,20 +20,16 @@ for _sub in (
         sys.path.insert(0, str(_sub))
 
 _ALG_DIR = _SRC_DIR / "Algorithms"
+
 if _ALG_DIR.exists():
     for _p in _ALG_DIR.rglob("*.py"):
-        if _p.name in {"ga_core.py", "operators.py"} and str(_p.parent) not in sys.path:
-            sys.path.insert(0, str(_p.parent))
-
-import matplotlib.pyplot as plt
-import numpy as np
-import pandas as pd
-from sklearn.metrics import accuracy_score
-from sklearn.tree import DecisionTreeClassifier
+        if _p.name in {"GA_Core.py", "operators.py"}:
+            if str(_p.parent) not in sys.path:
+                sys.path.insert(0, str(_p.parent))
 
 from data import load_data
 from fitness import make_fitness
-from ga_core import run_ga
+from GA_Core import run_ga
 from operators import CROSSOVER, MUTATION, SELECTION
 
 
@@ -43,7 +46,7 @@ def run_alpha_tuning(
     seed=42,
     max_depth=None,
     pop_size=30,
-    n_gens=25,
+    generations=25,
     output_csv="alpha_results.csv",
     output_plot="alpha_tuning.png",
 ):
@@ -70,16 +73,18 @@ def run_alpha_tuning(
                 random_state=seed,
                 max_depth=max_depth,
             )
-            best_chrom, best_fit, _ = run_ga(
+            result = run_ga(
                 fitness_fn=fitness_fn,
                 n_features=n_features,
                 selection=sel_fn,
                 crossover=cx_fn,
                 mutation=mut_fn,
                 pop_size=pop_size,
-                n_gens=n_gens,
+                generations=generations,
                 seed=seed,
             )
+            best_chrom = result["best"]
+            best_fit = result["best_fitness"]
             elapsed_s = time.perf_counter() - t0
 
             mask = np.asarray(best_chrom, dtype=bool)

@@ -23,7 +23,7 @@ from sklearn.tree import DecisionTreeClassifier
 
 from data import load_data
 from fitness import make_fitness
-from ga_core import run_ga
+from GA_Core import run_ga
 from operators import CROSSOVER, MUTATION, SELECTION
 
 
